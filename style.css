@@ -41,3 +41,4 @@ h1 span{background:linear-gradient(90deg,var(--ac2),var(--ac));-webkit-backgroun
 .ri b{font-weight:500}.ri .a{color:var(--ok)}.ri .w{color:var(--bad)}
 .sw{background:none;border:1px solid var(--line);color:var(--mu);border-radius:99px;padding:6px 12px;font:500 12px "JetBrains Mono",monospace;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.back{background:none;border:1px solid var(--line);color:var(--mu);border-radius:99px;padding:5px 12px;font:500 12px "JetBrains Mono",monospace;cursor:pointer;transition:color .2s,border-color .2s}.back:hover{color:var(--tx);border-color:var(--ac)}
