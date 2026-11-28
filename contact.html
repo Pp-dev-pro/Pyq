@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Contact · CivilQuiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div><div class="prog"></div>
+<main class="wide">
+  <div class="top"><a class="logo" href="index.html"><i></i>CivilQuiz</a><nav class="nav"><a href="index.html">Quiz</a><a href="subjects.html">Subjects</a><a href="about.html">Developer</a><a href="contact.html" class=on>Contact</a></nav><button class="sw" id="th" aria-label="Toggle theme">theme</button></div>
+  <section><h1>Let’s <span class="grad">connect</span></h1><p class="lead2">Found a wrong answer or want a new subject added? Send a message.</p></section>
+  <section class="rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+    <div class="gb"><h3>Send a message</h3>
+      <form class="f" action="mailto:YOUR-EMAIL@example.com" method="post" enctype="text/plain">
+        <div class="fl"><input id="n" name="name" placeholder=" " required><label for="n">Your name</label></div>
+        <div class="fl"><input id="e" name="email" type="email" placeholder=" " required><label for="e">Your email</label></div>
+        <div class="fl"><textarea id="m" name="message" rows="5" placeholder=" " required></textarea><label for="m">Message</label></div>
+        <button class="btn2" type="submit">Send message</button></form></div>
+    <div class="gb"><h3>Find me online</h3><p>Developer: <b>Priyanshu Kumar</b></p><br>
+      <a class="btn2" href="https://github.com/YOUR-USERNAME">GitHub</a><a class="btn2 alt" href="mailto:YOUR-EMAIL@example.com">Email</a></div></section>
+<footer><span>© 2026 CivilQuiz · Designed &amp; developed by <b>Priyanshu Kumar</b></span><span>Made with HTML, CSS &amp; JavaScript</span></footer>
+</main>
+<script src="common.js" defer></script>
+</body>
+</html>
