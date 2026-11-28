@@ -205,42 +205,15 @@ e|0|Muster roll in public works is Form|Form 21|Form 23|Form 24|Form 22
 e|0|Carpet area is|Usable floor area inside rooms|Plinth area|Wall area|Circulation area only
 e|0|Bags of cement in one cubic metre|28.8|20|35|50
 e|0|Task work means|Work done on a fixed daily task per worker|Work on daily wages|Contract by lump sum|Machine work only
-e|0|A bill of quantities lists|Items of work with quantities|Only rates|Only drawings|Only profit`.split('\n').forEach(l=>{const a=l.split('|');Q.push([a[0],a[2],a.slice(3).filter(Boolean),+a[1]])});
-const S={pyq:["Previous year papers","Mixed questions from 2023–2025 diploma exams"],s:["Steel design","Sections, tension members, IS 800"],h:["Hydraulics","Fluid properties, flow, pumps, turbines"],r:["RCC design","Beams, columns, slabs, footings, IS 456"],e:["Estimating & costing","Methods, IS 1200, rates, earthwork"]};
-const $=s=>document.querySelector(s),app=$("#app");
-const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const pool=k=>Q.filter(q=>k==="pyq"?q[3]:q[0]===k);
-const best=k=>{try{return localStorage.getItem("cq_"+k)}catch(e){return null}};
-const save=(k,v)=>{try{const b=+best(k);if(!(b>=v))localStorage.setItem("cq_"+k,v)}catch(e){}};
-let T,key;
-function home(){
-  T=null;
-  const card=(k,c)=>`<button class="card ${c||""}" onclick="start('${k}')"><span class="tag">${k==="pyq"?"Start here":pool(k).length+" questions"}</span><${k==="pyq"?"h2":"h3"} style="margin-top:10px">${S[k][0]}</${k==="pyq"?"h2":"h3"}><p>${S[k][1]}</p><div class="meta"><span>10 random questions</span><span>${best(k)!==null?"Best "+best(k)+"/10":"Not tried"}</span></div></button>`;
-  app.innerHTML=`<div class="enter"><h1>Practice civil diploma MCQs.<br><span>Ten questions at a time.</span></h1><p class="lead">Pick a set. Every test draws a fresh random ten, with answers shuffled each time.</p>${card("pyq","hero-card")}<div class="grid">${["h","s","r","e"].map(k=>card(k)).join("")}</div></div>`;
-}
-function start(k){key=k;T={qs:sh(pool(k)).slice(0,10).map(q=>({q:q[1],a:q[2][0],o:sh(q[2])})),i:0,s:0,w:[],lock:false};show()}
-function show(){
-  const c=T.qs[T.i];T.lock=false;
-  app.innerHTML=`<div class="bar"><b style="width:${T.i/10*100}%"></b></div><div class="enter"><div class="qh"><span>${S[key][0]}</span><span>${T.i+1} / 10</span></div><h2 class="q">${c.q}</h2><div id="os">${c.o.map((o,n)=>`<button class="opt" data-n="${n}"><kbd>${n+1}</kbd><span>${o}</span></button>`).join("")}</div><div class="row" id="rw"></div></div>`;
-  requestAnimationFrame(()=>$(".bar b").style.width=(T.i+0)/10*100+"%");
-  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.n));
-}
-function pick(n){
-  if(T.lock)return;T.lock=true;const c=T.qs[T.i],bs=[...document.querySelectorAll(".opt")],ok=c.o[n]===c.a;
-  bs.forEach((b,m)=>{b.disabled=true;if(c.o[m]===c.a)b.classList.add("ok");else if(m===n)b.classList.add("no");else b.classList.add("dim")});
-  if(ok)T.s++;else T.w.push({q:c.q,a:c.a,y:c.o[n]});
-  $(".bar b").style.width=(T.i+1)/10*100+"%";
-  $("#rw").innerHTML=`<button class="btn" id="nx">${T.i<9?"Next question":"See results"}</button><span class="fb">${ok?"Correct.":"Not quite. The answer is highlighted."}</span>`;
-  $("#nx").focus();$("#nx").onclick=next;
-}
-function next(){T.i<9?(T.i++,show()):result()}
-function result(){
-  const s=T.s,C=2*Math.PI*62,msg=s>=9?"Outstanding":s>=7?"Strong work":s>=5?"Getting there":"Keep practising";
-  save(key,s);
-  app.innerHTML=`<div class="res enter"><svg class="ring" width="160" height="160" viewBox="0 0 160 160"><circle cx="80" cy="80" r="62" stroke="var(--line)"/><circle id="rc" cx="80" cy="80" r="62" stroke="url(#g)" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 80 80)" style="transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="g"><stop offset="0" stop-color="#7ad1ff"/><stop offset="1" stop-color="#4f8cff"/></linearGradient></defs><text id="rn" x="80" y="92" text-anchor="middle" fill="var(--tx)" font-size="40" font-weight="600" font-family="Inter,sans-serif">0</text></svg><h2>${msg}</h2><p>You scored ${s} out of 10 in ${S[key][0]}.</p><div class="row" style="justify-content:center"><button class="btn" onclick="start(key)">New random 10</button><button class="btn ghost" onclick="home()">All sets</button></div>${T.w.length?`<div class="rev"><h3>Review your misses</h3>${T.w.map(w=>`<div class="ri"><b>${w.q}</b><br><span class="w">You: ${w.y}</span><br><span class="a">Answer: ${w.a}</span></div>`).join("")}</div>`:`<p style="margin-top:24px">Perfect score. No misses to review.</p>`}</div>`;
-  setTimeout(()=>{$("#rc").style.strokeDashoffset=C*(1-s/10)},60);
-  let n=0;const t=setInterval(()=>{$("#rn")&&($("#rn").textContent=n);if(n>=s)clearInterval(t);n++},1100/Math.max(s,1)/1.1);
-}
-document.addEventListener("keydown",e=>{if(!T||!$(".opt"))return;if(/^[1-4]$/.test(e.key)&&!T.lock)pick(+e.key-1);else if(e.key==="Enter"&&T.lock&&$("#nx")&&document.activeElement!==$("#nx"))next()});
-$("#th").onclick=()=>{const r=document.documentElement,d=getComputedStyle(document.body).backgroundColor==="rgb(7, 10, 18)";if(d){r.dataset.theme="light";r.style.cssText="--bg:#f5f7fc;--card:#fff;--line:#dde3f0;--tx:#0e1424;--mu:#5b6684;--glow:rgba(79,140,255,.14)"}else{r.dataset.theme="dark";r.style.cssText=""}};
-home();
+e|0|A bill of quantities lists|Items of work with quantities|Only rates|Only drawings|Only profit
+r|0|Concrete is very weak in|Tension|Compression|Shear|Bearing
+r|0|Unit weight of R.C.C. is|25000 N/m³|15000 N/m³|20000 N/m³|30000 N/m³
+r|0|Concrete is graded on the basis of|Compressive strength|Tensile strength|Density|Workability
+r|0|___ bars are preferred over mild steel bars|HYSD (deformed)|Plain round|Cast iron|Wire mesh
+r|0|In R.C.C. steel reinforcement mainly takes|Tensile stresses|Compressive stresses|Bearing stresses|Thermal stresses
+r|0|Concrete grades lower than ___ should not be used for R.C.C.|M20|M10|M15|M25
+r|0|One bag of cement in India weighs|50 kg|40 kg|25 kg|100 kg
+r|0|HYSD bars are also known as ___ steel|Tor|Mild|Stainless|Cast
+r|0|Working stress method is based on ___ theory|Elastic|Plastic|Ultimate|Probability
+r|0|Modulus of elasticity of steel|2 × 10⁵ N/mm²|2 × 10³ N/mm²|5 × 10⁵ N/mm²|2 × 10⁷ N/mm²
+r|0|True or false: Concrete is strong in tension and com
